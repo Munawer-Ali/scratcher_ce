@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scratcher/scratcher.dart';
+import 'package:scratcher_ce/scratcher.dart';
 
 class _BrokenImage extends ImageProvider<_BrokenImage> {
   @override
@@ -9,7 +9,9 @@ class _BrokenImage extends ImageProvider<_BrokenImage> {
 
   @override
   ImageStreamCompleter loadImage(
-          _BrokenImage key, ImageDecoderCallback decode) =>
+    _BrokenImage key,
+    ImageDecoderCallback decode,
+  ) =>
       OneFrameImageStreamCompleter(Future<ImageInfo>.error(StateError('bad')));
 }
 
@@ -42,7 +44,8 @@ void main() {
       ),
     );
     await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 200)));
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
     await tester.pump();
     tester.takeException();
     expect(find.text('prize'), findsOneWidget);

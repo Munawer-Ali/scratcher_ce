@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:scratcher/scratcher.dart';
+import 'package:scratcher_ce/scratcher.dart';
 
 class ScratchBox extends StatefulWidget {
   ScratchBox({

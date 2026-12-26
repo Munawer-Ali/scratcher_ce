@@ -1,8 +1,18 @@
-# scratcher
+# scratcher_ce
+
+[![pub package](https://img.shields.io/pub/v/scratcher_ce.svg)](https://pub.dev/packages/scratcher_ce)
+
+A maintained fork of [scratcher](https://pub.dev/packages/scratcher) by Kamil Rykowski. The last scratcher release is from November 2023. Same API.
+
+**Switching from scratcher:** change the dependency to `scratcher_ce: ^2.6.0` and imports to `package:scratcher_ce/scratcher.dart`. Nothing else changes.
+
+**What's fixed in this fork**
+- No more `Null check operator used on a null value` crash from `reset(duration: ...)` when the card is closed before the transition ends, or when it resizes while being removed
+- If the cover `image` fails to load (bad URL, no internet) the card still shows, covered with `color`, instead of staying blank forever
+- The cover image goes through Flutter's image cache, is released when the card is disposed, and changing `image` now updates the card
+
 
 Scratch card widget which temporarily hides content from the user.
-
-[![Version](https://img.shields.io/badge/pub-v2.5.0-blue.svg)](https://pub.dartlang.org/packages/scratcher)
 
 ![Demo](https://media.giphy.com/media/fXztsRTXoKsVuChtTl/giphy.gif)
 
@@ -21,7 +31,7 @@ Scratch card widget which temporarily hides content from the user.
 1. First thing you need to do is adding the scratcher as a project dependency in `pubspec.yaml`:
 ```yaml
 dependencies:
- scratcher: "^2.5.0"
+ scratcher_ce: ^2.6.0
 ```
 
 2. Now you can install it by running `flutter pub get` or through code editor.
@@ -30,7 +40,7 @@ dependencies:
 
 1. Import the library:
 ```dart
-import 'package:scratcher/scratcher.dart';
+import 'package:scratcher_ce/scratcher.dart';
 ```
 
 2. Cover desired widget with the scratch card:
@@ -104,3 +114,17 @@ There is a crazy example project in the `example` folder. Check it out to see mo
 ## Resources
 
 - [https://www.youtube.com/watch?v=EM4D1pUpadA](https://www.youtube.com/watch?v=EM4D1pUpadA) by The CS Guy
+
+## FAQ
+
+**Is scratcher still maintained?**
+The last scratcher release was 2.5.0 in November 2023 and newer issues and pull requests haven't been merged. `scratcher_ce` keeps the same API and fixes the crashes.
+
+**I get "Null check operator used on a null value" in ScratcherState.reset. How do I fix it?**
+That happens in `scratcher` when the delayed part of `reset(duration: ...)` runs after the card was removed. Switch to `scratcher_ce`, which cancels it on dispose.
+
+**My scratch card is blank / never shows when I use Image.network.**
+In `scratcher` a failed image load never finishes, so the card waits forever. `scratcher_ce` falls back to the plain `color` cover.
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/scratcher_ce/issues).

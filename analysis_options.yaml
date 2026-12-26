@@ -5,6 +5,7 @@ analyzer:
   exclude:
     - lib/**/*.g.dart
     - example/**
+    - build/**
 linter:
   rules:
     prefer_const_constructors: false

@@ -1,8 +1,16 @@
-name: scratcher
-description: Scratch card widget which temporarily hides content from the user.
-homepage: https://github.com/vintage/scratcher
+name: scratcher_ce
+description: >-
+  Maintained fork of scratcher. Scratch card widget that hides content under a color or image until the user scratches it off. Fixes reset crashes and blank cards when the image fails to load.
 
-version: 2.5.0
+version: 2.6.0
+repository: https://github.com/Munawer-Ali/scratcher_ce
+issue_tracker: https://github.com/Munawer-Ali/scratcher_ce/issues
+topics:
+  - scratch
+  - card
+  - widget
+  - animation
+  - game
 
 environment:
   sdk: ">=3.2.0 <4.0.0"

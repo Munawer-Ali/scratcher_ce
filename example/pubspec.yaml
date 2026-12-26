@@ -1,4 +1,5 @@
 name: scratcher_example
+publish_to: none
 description: An example project for the scratcher widget.
 
 # The following defines the version and build number for your application.
@@ -21,7 +22,7 @@ dependencies:
   flutter:
     sdk: flutter
 
-  scratcher:
+  scratcher_ce:
     path: ../
 
 dev_dependencies:

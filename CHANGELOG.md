@@ -1,3 +1,9 @@
+## 2.6.0
+First release as `scratcher_ce`, a maintained fork of `scratcher` 2.5.0.
+* Fix `Null check operator used on a null value` from `reset(duration: ...)` when the widget is disposed before the transition ends (#50, same problem as PR #61).
+* A cover image that fails to load no longer leaves the card blank forever; the `color` cover is used instead (#49).
+* The cover image is resolved through the image cache, disposed with the widget, and updated when `image` changes.
+
 ## 2.5.0
 * Fix the scratcher image cover in Flutter 3.16 (by @h1amza)
 

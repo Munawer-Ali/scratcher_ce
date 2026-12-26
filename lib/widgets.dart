@@ -3,8 +3,8 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:scratcher/painter.dart';
-import 'package:scratcher/utils.dart';
+import 'package:scratcher_ce/painter.dart';
+import 'package:scratcher_ce/utils.dart';
 
 const _progressReportStep = 0.1;
 
