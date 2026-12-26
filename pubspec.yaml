@@ -1,6 +1,6 @@
 name: scratcher_ce
 description: >-
-  Maintained fork of scratcher. Scratch card widget that hides content under a color or image until the user scratches it off. Fixes reset crashes and blank cards when the image fails to load.
+  Maintained fork of scratcher. Scratch card widget that hides content under a color or image until scratched off. Fixes reset crashes and blank cards.
 
 version: 2.6.0
 repository: https://github.com/Munawer-Ali/scratcher_ce
