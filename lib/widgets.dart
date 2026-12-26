@@ -95,7 +95,11 @@ class Scratcher extends StatefulWidget {
 }
 
 class ScratcherState extends State<Scratcher> {
-  late Future<ui.Image?> _imageLoader;
+  ImageStream? _imageStream;
+  ImageStreamListener? _imageListener;
+  ImageInfo? _imageInfo;
+  bool _imageReady = false;
+  Timer? _resetTimer;
   Offset? _lastPosition;
 
   List<ScratchPoint?> points = [];
@@ -115,23 +119,74 @@ class ScratcherState extends State<Scratcher> {
   }
 
   @override
-  void initState() {
-    if (widget.image == null) {
-      final completer = Completer<ui.Image?>()..complete();
-      _imageLoader = completer.future;
-    } else {
-      _imageLoader = _loadImage(widget.image!);
-    }
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _resolveImage();
+  }
 
-    super.initState();
+  @override
+  void didUpdateWidget(Scratcher oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.image?.image != oldWidget.image?.image) {
+      _resolveImage();
+    }
+  }
+
+  @override
+  void dispose() {
+    _resetTimer?.cancel();
+    _stopListening();
+    _imageInfo?.dispose();
+    _imageInfo = null;
+    super.dispose();
+  }
+
+  void _resolveImage() {
+    final image = widget.image;
+    if (image == null) {
+      _stopListening();
+      _imageStream = null;
+      _setImage(null);
+      return;
+    }
+    final stream = image.image.resolve(createLocalImageConfiguration(context));
+    if (_imageListener != null && stream.key == _imageStream?.key) {
+      return;
+    }
+    _stopListening();
+    _imageStream = stream;
+    _imageListener = ImageStreamListener(
+      (info, _) => _setImage(info),
+      onError: (_, __) => _setImage(null),
+    );
+    stream.addListener(_imageListener!);
+  }
+
+  void _stopListening() {
+    if (_imageListener != null) {
+      _imageStream?.removeListener(_imageListener!);
+      _imageListener = null;
+    }
+  }
+
+  void _setImage(ImageInfo? info) {
+    final old = _imageInfo;
+    if (!mounted) {
+      info?.dispose();
+      return;
+    }
+    setState(() {
+      _imageInfo = info;
+      _imageReady = true;
+    });
+    old?.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<ui.Image?>(
-      future: _imageLoader,
-      builder: (BuildContext context, AsyncSnapshot<ui.Image?> snapshot) {
-        if (snapshot.connectionState != ConnectionState.waiting) {
+    return Builder(
+      builder: (BuildContext context) {
+        if (_imageReady) {
           return GestureDetector(
             behavior: HitTestBehavior.opaque,
             onPanStart: canScratch
@@ -164,7 +219,7 @@ class ScratcherState extends State<Scratcher> {
                   ? widget.child
                   : CustomPaint(
                       foregroundPainter: ScratchPainter(
-                        image: snapshot.data,
+                        image: _imageInfo?.image,
                         imageFit: widget.image == null
                             ? null
                             : widget.image!.fit ?? BoxFit.cover,
@@ -176,7 +231,9 @@ class ScratcherState extends State<Scratcher> {
                           } else if (_lastKnownSize != size &&
                               widget.rebuildOnResize) {
                             WidgetsBinding.instance.addPostFrameCallback((_) {
-                              reset();
+                              if (mounted) {
+                                reset();
+                              }
                             });
                           }
 
@@ -192,32 +249,6 @@ class ScratcherState extends State<Scratcher> {
         return Container();
       },
     );
-  }
-
-  Future<ui.Image> _loadImage(Image image) async {
-    // Create a completer to manage the asynchronous operation.
-    final Completer<ui.Image> imageCompleter = Completer<ui.Image>();
-
-    // Obtain the image provider from the Image widget.
-    final ImageProvider imageProvider = image.image;
-
-    // Obtain a key for the image.
-    final imageKey = await imageProvider.obtainKey(ImageConfiguration.empty);
-
-    // Load the image using the obtained key.
-    imageProvider.loadImage(
-      imageKey,
-      (ui.ImmutableBuffer buffer, {ui.TargetImageSizeCallback? getTargetSize}) {
-        return ui.instantiateImageCodecFromBuffer(buffer);
-      },
-    ).addListener(
-      ImageStreamListener((ImageInfo image, _) {
-        imageCompleter.complete(image.image);
-      }),
-    );
-
-    // Return the future from the completer.
-    return imageCompleter.future;
   }
 
   bool _inCircle(Offset center, Offset point, double radius) {
@@ -323,15 +354,23 @@ class ScratcherState extends State<Scratcher> {
     });
 
     // Do not allow to scratch during transition
+    _resetTimer?.cancel();
     if (duration != null) {
-      Future.delayed(duration, () {
-        setState(() {
-          canScratch = true;
-        });
+      _resetTimer = Timer(duration, () {
+        if (mounted) {
+          setState(() {
+            canScratch = true;
+          });
+        }
       });
     }
 
-    _setCheckpoints(_renderObject!.size);
+    final renderObject = _renderObject;
+    if (renderObject != null && renderObject.hasSize) {
+      _setCheckpoints(renderObject.size);
+    } else {
+      _lastKnownSize = null;
+    }
     widget.onChange?.call(0);
   }
 
