@@ -34,7 +34,7 @@ double _getAccuracyValue(ScratchAccuracy accuracy) {
 /// Scratcher widget which covers given child with scratchable overlay.
 class Scratcher extends StatefulWidget {
   Scratcher({
-    Key? key,
+    super.key,
     required this.child,
     this.enabled = true,
     this.threshold,
@@ -48,7 +48,7 @@ class Scratcher extends StatefulWidget {
     this.onScratchStart,
     this.onScratchUpdate,
     this.onScratchEnd,
-  }) : super(key: key);
+  });
 
   /// Widget rendered under the scratch area.
   final Widget child;
