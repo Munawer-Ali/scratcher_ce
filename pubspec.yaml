@@ -2,15 +2,15 @@ name: scratcher_ce
 description: >-
   Maintained fork of scratcher. Scratch card widget that hides content under a color or image until scratched off. Fixes reset crashes and blank cards.
 
-version: 2.6.1
+version: 2.6.2
 repository: https://github.com/Munawer-Ali/scratcher_ce
 issue_tracker: https://github.com/Munawer-Ali/scratcher_ce/issues
 topics:
+  - scratch-card
   - scratch
-  - card
-  - widget
   - animation
   - game
+  - ui
 
 environment:
   sdk: ">=3.2.0 <4.0.0"
@@ -24,3 +24,7 @@ dev_dependencies:
   lint:
   flutter_test:
     sdk: flutter
+
+screenshots:
+  - description: 'Scratch card partly scratched'
+    path: screenshots/scratcher.png

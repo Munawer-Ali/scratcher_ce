@@ -4,7 +4,7 @@
 
 A maintained fork of [scratcher](https://pub.dev/packages/scratcher) by Kamil Rykowski. The last scratcher release is from November 2023. Same API.
 
-**Switching from scratcher:** change the dependency to `scratcher_ce: ^2.6.0` and imports to `package:scratcher_ce/scratcher.dart`. Nothing else changes.
+**Switching from scratcher:** change the dependency to `scratcher_ce: ^2.6.2` and imports to `package:scratcher_ce/scratcher.dart`. Nothing else changes.
 
 **What's fixed in this fork**
 - No more `Null check operator used on a null value` crash from `reset(duration: ...)` when the card is closed before the transition ends, or when it resizes while being removed
@@ -15,6 +15,8 @@ A maintained fork of [scratcher](https://pub.dev/packages/scratcher) by Kamil Ry
 Scratch card widget which temporarily hides content from the user.
 
 ![Demo](https://media.giphy.com/media/fXztsRTXoKsVuChtTl/giphy.gif)
+
+<img src="https://raw.githubusercontent.com/Munawer-Ali/scratcher_ce/master/screenshots/scratcher.png" width="360" alt="Scratch card partly scratched" />
 
 ## Features
 
@@ -31,7 +33,7 @@ Scratch card widget which temporarily hides content from the user.
 1. First thing you need to do is adding the scratcher as a project dependency in `pubspec.yaml`:
 ```yaml
 dependencies:
- scratcher_ce: ^2.6.0
+ scratcher_ce: ^2.6.2
 ```
 
 2. Now you can install it by running `flutter pub get` or through code editor.
