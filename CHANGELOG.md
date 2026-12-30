@@ -1,3 +1,7 @@
+## 2.6.1
+
+* Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
+
 ## 2.6.0
 First release as `scratcher_ce`, a maintained fork of `scratcher` 2.5.0.
 * Fix `Null check operator used on a null value` from `reset(duration: ...)` when the widget is disposed before the transition ends (#50, same problem as PR #61).
